@@ -1,0 +1,475 @@
+header {
+    background: linear-gradient(135deg, #00FFFF, #05472A); /* Aqua to Evergreen gradient */
+    padding: 20px 40px;
+    color: #fff;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.4s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #00CED1; /* accent line */
+}
+
+header:hover {
+    background: linear-gradient(135deg, #00CED1, #0A3D2C); /* slightly different gradient on hover */
+}
+
+/* Logo or brand name */
+header .logo {
+    font-family: 'Dancing Script', cursive; /* or fallback cursive fonts */
+    font-size: 2em;
+    font-weight: normal; /* better for cursive style */
+    letter-spacing: 1px;
+    cursor: default;
+    color: #000; /* black text */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3); /* optional shadow */
+    animation: float 4s ease-in-out infinite; /* floating effect */
+}
+
+
+/* Navigation links */
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    padding: 5px 0;
+    transition: all 0.3s ease;
+}
+
+nav a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 3px;
+    background: #00CED1; /* Aqua accent underline */
+    transition: width 0.3s;
+    margin-top: 5px;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: #00CED1; /* Aqua hover text */
+}
+
+/* Floating animation for logo */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #00FFFF, #05472A);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    border-bottom: 3px solid #00CED1;
+}
+
+header .logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2em;
+    color: #000;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+nav a {
+    color: #000;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #00CED1;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #00FFFF, #05472A);
+    padding: 60px 40px;
+    border-radius: 15px;
+    margin: 30px auto;
+    width: 80%;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+/* Hero Text */
+.hero-text {
+    flex: 1 1 50%;
+    color: #000;
+}
+
+.hero-text h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3em;
+    color: #05472A;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.hero-text .btn {
+    padding: 12px 25px;
+    background: #00CED1;
+    color: #fff;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.hero-text .btn:hover {
+    background: #05472A;
+    transform: scale(1.05);
+}
+
+/* Hero Photo */
+.hero-photo {
+    flex: 1 1 40%;
+    text-align: center;
+}
+
+.hero-photo img {
+    max-width: 250px;
+    border-radius: 50%; /* circular photo */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* Slide Animations */
+.slide-left {
+    opacity: 0;
+    transform: translateX(-100px);
+    animation: slideInLeft 1s forwards;
+}
+
+.slide-right {
+    opacity: 0;
+    transform: translateX(100px);
+    animation: slideInRight 1s forwards;
+}
+
+@keyframes slideInLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive */
+@media(max-width: 900px){
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-photo {
+        margin-top: 30px;
+    }
+}
+.about-container {
+    display: flex;
+    width: 85%;  /* not full page width */
+    margin: 50px auto;
+    gap: 40px;
+    align-items: stretch; /* photo height matches content height */
+}
+
+/* Photo column */
+.about-photo {
+    flex: 1 1 45%;  /* adjust width */
+    display: flex;
+    align-items: stretch;
+}
+
+.about-photo img {
+    width: 100%;
+    height: 100%;     /* matches left content height */
+    object-fit: cover; /* maintains aspect ratio */
+    display: block;
+    border-radius: 0;  /* natural rectangular shape */
+}
+
+/* Content column */
+.about-content {
+    flex: 1 1 55%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Section cards */
+.about-intro, .about-hobbies, .about-contact {
+    background: linear-gradient(145deg, #ffffff, #e0f7f7);
+    padding: 30px 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Responsive */
+@media(max-width: 900px){
+    .about-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .about-photo {
+        width: 100%;
+        height: auto;
+    }
+    .about-photo img {
+        height: auto;
+    }
+    .about-content {
+        width: 90%;
+    }
+}
+/* Left Content Column */
+.about-content {
+    flex: 1 1 55%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Section Cards */
+.about-intro, .about-hobbies, .about-contact {
+    background: linear-gradient(145deg, #ffffff, #e0f7f7); /* subtle gradient */
+    padding: 35px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.about-intro:hover, .about-hobbies:hover, .about-contact:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Section Headers with Gradient Text */
+.about-intro h1, .about-hobbies h2, .about-contact h2 {
+    font-family: 'Dancing Script', cursive;
+    background: linear-gradient(90deg, #00FFFF, #05472A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+/* Paragraphs */
+.about-intro p, .about-hobbies p, .about-contact p {
+    font-size: 1.15em;
+    color: #333;
+    line-height: 1.7;
+}
+
+/* Add icons before Hobbies and Contact items */
+.about-hobbies p::before {
+    content: "🎯 "; /* target icon */
+    margin-right: 8px;
+}
+
+.about-contact p::before {
+    content: "📧 "; /* email icon */
+    margin-right: 8px;
+}
+
+/* Spacing between multiple contact items */
+.about-contact p {
+    margin-bottom: 10px;
+}
+
+/* Responsive for smaller screens */
+@media(max-width: 900px){
+    .about-content {
+        width: 90%;
+        margin: 0 auto;
+    }
+    .about-intro, .about-hobbies, .about-contact {
+        padding: 25px 20px;
+    }
+}
+/* Contact Container */
+.contact-container {
+    display: flex;
+    justify-content: center;
+    width: 85%;
+    margin: 50px auto;
+}
+
+.contact-card {
+    background: linear-gradient(145deg, #ffffff, #e0f7f7);
+    padding: 40px 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    max-width: 700px;
+    width: 100%;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Headers */
+.contact-card h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #00FFFF, #05472A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Contact Info */
+.contact-info p {
+    font-size: 1.1em;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+/* Form Styling */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    width: 100%;
+    transition: all 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #00CED1;
+    box-shadow: 0 0 10px rgba(0, 206, 209, 0.3);
+}
+
+.contact-form button {
+    padding: 15px 20px;
+    border: none;
+    background: linear-gradient(90deg, #00FFFF, #05472A);
+    color: #fff;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.contact-form button:hover {
+    background: linear-gradient(90deg, #05472A, #00FFFF);
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media(max-width: 900px){
+    .contact-card {
+        width: 95%;
+        padding: 30px 20px;
+    }
+}
+/* Gallery Page */
+.gallery-container {
+    width: 85%;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.gallery-container h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    background: linear-gradient(90deg, #00FFFF, #05472A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Grid Layout */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Gallery Items */
+.gallery-item {
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s, filter 0.3s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05);
+    filter: brightness(0.9);
+}
+
+/* Responsive */
+@media(max-width: 600px){
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+
